@@ -27,7 +27,7 @@ export function Footer({ onNavigatePage }: FooterProps) {
             >
               <CopLogo className="w-14 h-14 transition-transform duration-300 group-hover:scale-105" />
               <span className="font-sans text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-[#F5C451] transition-colors">
-                The Church of Pentecost
+                Bethlehem District
               </span>
             </motion.button>
 
@@ -222,15 +222,6 @@ export function Footer({ onNavigatePage }: FooterProps) {
               Resources
             </h2>
             <ul className="space-y-3 text-sm text-slate-200">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('media', 'radio')}
-                  className="hover:text-[#F5C451] hover:translate-x-1 transition-all duration-150 cursor-pointer text-left"
-                >
-                  Pent Radio
-                </button>
-              </li>
               <li>
                 <button
                   type="button"

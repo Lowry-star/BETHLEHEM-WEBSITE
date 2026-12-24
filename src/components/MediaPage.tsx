@@ -6,14 +6,12 @@ import {
   Music2,
   Pause,
   Play,
-  Radio,
   Search,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   CHURCH_MEDIA,
   PENTECOST_SONGS,
-  RADIO_SCHEDULE,
   SERMONS,
   type Sermon,
 } from '../data/churchData';
@@ -32,8 +30,6 @@ const SERIES_FILTERS = [
 interface MediaPageProps {
   subPage: MediaSubPage;
   onSelectSubPage: (sub: MediaSubPage) => void;
-  radioPlaying: boolean;
-  onRadioToggle: (forcePlay?: boolean) => void;
   onNavigateHome: () => void;
 }
 
@@ -41,12 +37,6 @@ const MEDIA_META: Record<
   MediaSubPage,
   { label: string; title: string; description: string }
 > = {
-  radio: {
-    label: 'Pent Radio',
-    title: 'Pent Radio — Daily Broadcast & Devotions.',
-    description:
-      'Stream morning glory devotions, Pentecostal choral praise, midday prayer clinics, and evening Scripture exposition across Bethlehem District.',
-  },
   sermons: {
     label: 'Sermon Videos & Audio',
     title: 'District Sermon Archive & Study Guides.',
@@ -69,8 +59,6 @@ function formatTime(totalSeconds: number): string {
 
 export function MediaPage({
   subPage,
-  radioPlaying,
-  onRadioToggle,
   onNavigateHome,
 }: MediaPageProps) {
   const [selectedSeries, setSelectedSeries] = useState<(typeof SERIES_FILTERS)[number]>('All Media');
@@ -80,7 +68,6 @@ export function MediaPage({
   const [currentTime, setCurrentTime] = useState(0);
   const [playbackSpeed, setPlaybackSpeed] = useState<1 | 1.25 | 1.5>(1);
   const [showStudyGuide, setShowStudyGuide] = useState(false);
-  const [radioSeconds, setRadioSeconds] = useState(0);
   const [expandedSongId, setExpandedSongId] = useState<string>(PENTECOST_SONGS[0].id);
 
   const meta = MEDIA_META[subPage];
@@ -119,30 +106,14 @@ export function MediaPage({
     return () => window.clearInterval(interval);
   }, [isPlaying, playbackSpeed, activeSermon.durationSeconds]);
 
-  useEffect(() => {
-    if (!radioPlaying) return;
-    const interval = window.setInterval(() => {
-      setRadioSeconds((prev) => prev + 1);
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, [radioPlaying]);
-
   const handleSelectSermon = (sermon: Sermon) => {
     if (sermon.id === activeSermon.id) {
       setIsPlaying((prev) => !prev);
       return;
     }
-    onRadioToggle(false);
     setActiveSermonId(sermon.id);
     setCurrentTime(0);
     setIsPlaying(true);
-  };
-
-  const handleRadioClick = () => {
-    if (!radioPlaying) {
-      setIsPlaying(false);
-    }
-    onRadioToggle();
   };
 
   const cycleSpeed = () => {
@@ -160,67 +131,7 @@ export function MediaPage({
 
       <section className="py-14 lg:py-20 bg-white">
         <div className="max-w-6xl mx-auto px-6">
-          {/* Dedicated Page 1: Pent Radio */}
-          {subPage === 'radio' && (
-            <div className="max-w-4xl space-y-8">
-              <Reveal>
-                <div className="bg-[#0B2545] text-white rounded p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                  <div className="flex items-start sm:items-center gap-4">
-                    <motion.button
-                      type="button"
-                      whileHover={{ scale: 1.06 }}
-                      whileTap={{ scale: 0.94 }}
-                      onClick={handleRadioClick}
-                      aria-label={radioPlaying ? 'Pause Pent Radio stream' : 'Play Pent Radio stream'}
-                      className="w-14 h-14 rounded-full bg-[#F5C451] hover:bg-[#E5B33E] text-[#0B2545] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                    >
-                      {radioPlaying ? (
-                        <Pause className="w-6 h-6" aria-hidden="true" />
-                      ) : (
-                        <Play className="w-6 h-6 ml-0.5" aria-hidden="true" />
-                      )}
-                    </motion.button>
-                    <div>
-                      <p className="text-xs uppercase tracking-widest text-[#F5C451] font-semibold flex items-center gap-2">
-                        <Radio className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Live Digital Broadcast</span>
-                        <AudioBars active={radioPlaying} />
-                      </p>
-                      <h2 className="mt-1 text-xl sm:text-2xl font-semibold text-white">
-                        Dawn Devotions &amp; District Word Hour
-                      </h2>
-                      <p className="mt-1 text-xs text-slate-300 tabular-nums">
-                        {radioPlaying
-                          ? `Streaming live · ${formatTime(radioSeconds)} elapsed`
-                          : 'Click play to begin listening'}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-
-              <div>
-                <h3 className="text-xs uppercase tracking-widest font-semibold text-[#92680F] pb-3 border-b border-slate-200">
-                  Daily Broadcast Programme Schedule (GMT · Ghana)
-                </h3>
-                <StaggerGrid className="divide-y divide-slate-200 border-b border-slate-200" staggerDelay={0.05}>
-                  {RADIO_SCHEDULE.map((slot) => (
-                    <StaggerItem key={slot.time}>
-                      <div className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-[#0B2545] tabular-nums">
-                          {slot.time}
-                        </span>
-                        <span className="text-sm font-medium text-slate-800">{slot.show}</span>
-                        <span className="text-xs text-slate-500">{slot.host}</span>
-                      </div>
-                    </StaggerItem>
-                  ))}
-                </StaggerGrid>
-              </div>
-            </div>
-          )}
-
-          {/* Dedicated Page 2: Sermon Videos & Audio */}
+          {/* Dedicated Page 1: Sermon Videos & Audio */}
           {subPage === 'sermons' && (
             <div className="space-y-10">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
@@ -310,7 +221,6 @@ export function MediaPage({
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.94 }}
                         onClick={() => {
-                          if (!isPlaying) onRadioToggle(false);
                           setIsPlaying((prev) => !prev);
                         }}
                         aria-label={isPlaying ? 'Pause sermon audio' : 'Play sermon audio'}

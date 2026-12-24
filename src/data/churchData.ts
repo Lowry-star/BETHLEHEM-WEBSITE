@@ -235,14 +235,6 @@ export const SERMONS: Sermon[] = [
   },
 ];
 
-export const RADIO_SCHEDULE = [
-  { time: '05:00 – 06:00', show: 'Dawn Devotions & Early Morning Manna', host: 'Bethlehem District Pastorate' },
-  { time: '08:00 – 11:00', show: 'Pentecostal Praises & Choral Worship', host: 'District Music & Choir Desk' },
-  { time: '12:00 – 13:30', show: 'Midday Prayer Clinic & Intercession', host: 'District Prayer Ministry' },
-  { time: '16:00 – 18:00', show: 'Youth, Apprentices & PENSA Voices', host: 'District Youth Committee' },
-  { time: '19:30 – 21:00', show: 'Evening Scripture Exposition (Twi & English)', host: 'Ashaiman Area Teaching Desk' },
-];
-
 export interface PentecostSong {
   id: string;
   number: string;
@@ -413,7 +405,7 @@ export const MINISTRIES: MinistryItem[] = [
       'Amplifying the Gospel and supporting Spirit-filled worship across Bethlehem District through crisp sanctuary sound engineering, lyrics projection, photography, livestreaming, and digital outreach across all five local assemblies.',
     pillars: [
       'Live sound engineering, Scripture and hymn projection, and sanctuary media production',
-      'Sermon recording, photography, livestreaming, and Pent Radio broadcast support',
+      'Sermon recording, photography, and livestreaming support',
       'Hands-on technical and digital communications training for youth and assembly volunteers',
     ],
   },

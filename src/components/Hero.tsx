@@ -1,14 +1,13 @@
-import { ArrowRight, Radio } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 import { SafeImage } from './SafeImage';
 
 interface HeroProps {
   onFindAssemblyClick: () => void;
-  onListenRadioClick: () => void;
 }
 
-export function Hero({ onFindAssemblyClick, onListenRadioClick }: HeroProps) {
+export function Hero({ onFindAssemblyClick }: HeroProps) {
   return (
     <section id="top" className="border-b border-slate-200">
       {/* 2026 Theme Banner Image (Clean, Unobstructed Display) */}
@@ -70,20 +69,6 @@ export function Hero({ onFindAssemblyClick, onListenRadioClick }: HeroProps) {
                   className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
-              </motion.button>
-
-              <motion.button
-                type="button"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onListenRadioClick}
-                className="group inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#0B2545] border border-slate-300 hover:border-[#0B2545] hover:bg-[#F8FAFC] rounded transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
-              >
-                <Radio
-                  className="w-4 h-4 text-[#92680F] transition-transform duration-200 group-hover:scale-110"
-                  aria-hidden="true"
-                />
-                Listen to Pent Radio
               </motion.button>
             </motion.div>
           </div>

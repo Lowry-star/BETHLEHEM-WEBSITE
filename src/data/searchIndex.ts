@@ -5,7 +5,6 @@ import {
   LEADERSHIP,
   MINISTRIES,
   PENTECOST_SONGS,
-  RADIO_SCHEDULE,
   SERMONS,
   TENETS_OF_FAITH,
   UPCOMING_EVENTS,
@@ -70,14 +69,6 @@ const STATIC_ENTRIES: SearchEntry[] = [
     subtitle: 'From Rev. James McKeown in Asamankese to Bethlehem District',
     keywords: CHURCH_HISTORY.map((h) => `${h.year} ${h.title} ${h.detail}`).join(' ').toLowerCase(),
     command: { type: 'about', sub: 'history' },
-  },
-  {
-    id: 'page-radio',
-    title: 'Pent Radio & Daily Broadcasts',
-    category: 'Sermon',
-    subtitle: 'Listen live & browse daily devotion, prayer, and teaching schedule',
-    keywords: RADIO_SCHEDULE.map((r) => `${r.show} ${r.host} ${r.time}`).join(' ').toLowerCase() + ' radio live broadcast audio',
-    command: { type: 'media', sub: 'radio' },
   },
   {
     id: 'page-visit',
@@ -183,7 +174,6 @@ export const QUICK_SEARCH_ITEMS: SearchEntry[] = [
   ASSEMBLY_ENTRIES[0],
   ASSEMBLY_ENTRIES[1],
   ASSEMBLY_ENTRIES[2],
-  STATIC_ENTRIES.find((e) => e.id === 'page-radio')!,
   STATIC_ENTRIES.find((e) => e.id === 'page-visit')!,
   STATIC_ENTRIES.find((e) => e.id === 'page-give')!,
 ].filter(Boolean);

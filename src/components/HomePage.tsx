@@ -1,32 +1,23 @@
-import { ArrowRight, BookOpen, Calendar, MapPin, Pause, Play, Radio, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, MapPin, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ASSEMBLIES, CHURCH_MEDIA, MINISTRIES, SERMONS, UPCOMING_EVENTS } from '../data/churchData';
 import type { PageId } from '../types/routing';
 import { Hero } from './Hero';
-import { AudioBars, EASE_OUT_EXPO, Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives';
+import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives';
 import { SafeImage } from './SafeImage';
 
 interface HomePageProps {
   onNavigatePage: (page: PageId, subHash?: string) => void;
-  radioPlaying: boolean;
-  onToggleRadio: () => void;
 }
 
-export function HomePage({
-  onNavigatePage,
-  radioPlaying,
-  onToggleRadio,
-}: HomePageProps) {
+export function HomePage({ onNavigatePage }: HomePageProps) {
   const featuredSermon = SERMONS[0];
   const featuredAssemblies = ASSEMBLIES.slice(0, 3);
   const featuredEvents = UPCOMING_EVENTS.slice(0, 2);
 
   return (
     <div>
-      <Hero
-        onFindAssemblyClick={() => onNavigatePage('assemblies')}
-        onListenRadioClick={() => onNavigatePage('media', 'radio')}
-      />
+      <Hero onFindAssemblyClick={() => onNavigatePage('assemblies')} />
 
       {/* Quick Multi-Page Overview: Ministries & Vision */}
       <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
@@ -143,38 +134,19 @@ export function HomePage({
         </div>
       </section>
 
-      {/* Featured Assemblies & Pent Radio Strip */}
+      {/* Featured Assemblies & Latest Sermons Strip */}
       <section className="py-16 lg:py-20 bg-[#F8FAFC] border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-6 space-y-12">
-          {/* Pent Radio Live Highlight */}
+          {/* Latest Word & Songs Highlight */}
           <Reveal>
             <div className="bg-[#0B2545] text-white rounded p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
-              <div className="flex items-start sm:items-center gap-4">
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.06 }}
-                  whileTap={{ scale: 0.94 }}
-                  transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
-                  onClick={onToggleRadio}
-                  aria-label={radioPlaying ? 'Pause Pent Radio' : 'Play Pent Radio'}
-                  className="w-12 h-12 rounded-full bg-[#F5C451] hover:bg-[#E5B33E] text-[#0B2545] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                >
-                  {radioPlaying ? (
-                    <Pause className="w-5 h-5" aria-hidden="true" />
-                  ) : (
-                    <Play className="w-5 h-5 ml-0.5" aria-hidden="true" />
-                  )}
-                </motion.button>
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-[#F5C451] font-semibold flex items-center gap-2">
-                    <Radio className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Pent Radio · Latest Word &amp; Songs</span>
-                    <AudioBars active={radioPlaying} />
-                  </p>
-                  <h3 className="mt-1 font-serif text-xl sm:text-2xl font-semibold">
-                    {featuredSermon.title} — {featuredSermon.speaker}
-                  </h3>
-                </div>
+              <div>
+                <p className="text-xs uppercase tracking-widest text-[#F5C451] font-semibold">
+                  Latest Word &amp; Songs
+                </p>
+                <h3 className="mt-1 font-serif text-xl sm:text-2xl font-semibold">
+                  {featuredSermon.title} — {featuredSermon.speaker}
+                </h3>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">

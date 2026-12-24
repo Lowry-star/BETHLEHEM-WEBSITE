@@ -30,7 +30,6 @@ export default function App() {
     initialRoute.ministrySub ?? 'evangelism'
   );
   const [mediaSub, setMediaSub] = useState<MediaSubPage>(initialRoute.mediaSub ?? 'sermons');
-  const [radioPlaying, setRadioPlaying] = useState(initialRoute.mediaSub === 'radio');
   const [selectedArea, setSelectedArea] = useState<AssemblyArea>(
     initialRoute.assemblyArea ?? 'All Assemblies'
   );
@@ -51,9 +50,6 @@ export default function App() {
     if (parsed.ministrySub) setMinistrySub(parsed.ministrySub);
     if (parsed.mediaSub) {
       setMediaSub(parsed.mediaSub);
-      if (parsed.mediaSub === 'radio') {
-        setRadioPlaying(true);
-      }
     }
     if (parsed.assemblyArea) setSelectedArea(parsed.assemblyArea);
     if (parsed.eventCategory) setEventCategory(parsed.eventCategory);
@@ -98,7 +94,6 @@ export default function App() {
         break;
       case 'media':
         setMediaSub(command.sub);
-        if (command.sub === 'radio') setRadioPlaying(true);
         navigateTo('media', command.sub);
         break;
       case 'assemblies':
@@ -175,13 +170,7 @@ export default function App() {
                 transition: { duration: 0.16, ease: EASE_OUT_EXPO },
               }}
             >
-              {activePage === 'home' && (
-                <HomePage
-                  onNavigatePage={navigateTo}
-                  radioPlaying={radioPlaying}
-                  onToggleRadio={() => setRadioPlaying((prev) => !prev)}
-                />
-              )}
+              {activePage === 'home' && <HomePage onNavigatePage={navigateTo} />}
 
               {activePage === 'about' && (
                 <AboutPage
@@ -211,13 +200,8 @@ export default function App() {
                   subPage={mediaSub}
                   onSelectSubPage={(sub) => {
                     setMediaSub(sub);
-                    if (sub === 'radio') setRadioPlaying(true);
                     navigateTo('media', sub);
                   }}
-                  radioPlaying={radioPlaying}
-                  onRadioToggle={(forcePlay) =>
-                    setRadioPlaying((prev) => (typeof forcePlay === 'boolean' ? forcePlay : !prev))
-                  }
                   onNavigateHome={() => navigateTo('home')}
                 />
               )}

@@ -17,7 +17,7 @@ export type MinistrySubPage =
   | 'youth-pensa'
   | 'childrens-ministry'
   | 'media-ministry';
-export type MediaSubPage = 'radio' | 'sermons' | 'songs';
+export type MediaSubPage = 'sermons' | 'songs';
 export type ConnectSubPage = 'visit' | 'prayer' | 'give';
 
 export type NavCommand =
@@ -103,8 +103,7 @@ export function parseHashRoute(hash: string): Partial<RouteState> {
       return { page: 'ministries', ministrySub };
     }
     case 'media': {
-      const mediaSub: MediaSubPage =
-        sub === 'radio' ? 'radio' : sub === 'songs' ? 'songs' : 'sermons';
+      const mediaSub: MediaSubPage = sub === 'songs' ? 'songs' : 'sermons';
       return { page: 'media', mediaSub };
     }
     case 'assemblies': {

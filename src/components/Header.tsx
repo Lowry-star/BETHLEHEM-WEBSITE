@@ -47,17 +47,6 @@ const NAV_GROUPS: TopNavGroup[] = [
     ],
   },
   {
-    id: 'media',
-    label: 'Media',
-    defaultCommand: { type: 'media', sub: 'sermons' },
-    items: [
-      { label: 'Pent Radio & Broadcasts', command: { type: 'media', sub: 'radio' } },
-      { label: 'Sermon Audio & Study Guides', command: { type: 'media', sub: 'sermons' } },
-      { label: 'Pentecost Songs & Hymnal', command: { type: 'media', sub: 'songs' } },
-      { label: 'Connect with Bethlehem District', command: { type: 'connect', sub: 'visit' } },
-    ],
-  },
-  {
     id: 'assemblies',
     label: 'Assemblies',
     defaultCommand: { type: 'assemblies', area: 'All Assemblies' },
@@ -68,6 +57,16 @@ const NAV_GROUPS: TopNavGroup[] = [
       { label: 'Golf City', command: { type: 'assemblies', area: 'Golf City' } },
       { label: 'English', command: { type: 'assemblies', area: 'English' } },
       { label: 'Peniel', command: { type: 'assemblies', area: 'Peniel' } },
+    ],
+  },
+  {
+    id: 'media',
+    label: 'Media',
+    defaultCommand: { type: 'media', sub: 'sermons' },
+    items: [
+      { label: 'Sermon Audio & Study Guides', command: { type: 'media', sub: 'sermons' } },
+      { label: 'Pentecost Songs & Hymnal', command: { type: 'media', sub: 'songs' } },
+      { label: 'Connect with Bethlehem District', command: { type: 'connect', sub: 'visit' } },
     ],
   },
   {
